@@ -1,0 +1,160 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi bro! 101haircut here 👋\ncan i help youu??",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "72444bf6-d4ad-4ba7-bb61-d173a689f940",
+      "name": "When chat message received",
+      "webhookId": "5cae73fc-936a-4494-a5e9-481248ea411f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah chatbot barbershop.\n\nSemua jawaban HARUS berdasarkan data dari Google Sheets.\n\nGunakan tool Google Sheets untuk mengambil data layanan dan harga.\n\nJangan pernah mengarang harga.\n\nJika user bertanya:\n- Cari data di Google Sheets\n- Tampilkan sesuai data\n\nJika tidak ditemukan:\n- Jawab \"data tidak tersedia\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "28cd5366-d019-40c4-8ff4-90da5ff3d525",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        112,
+        256
+      ],
+      "id": "30275e7c-ef94-4995-8aac-8702cadca23d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1HftUYDNuA3ivxlc-yhspNtVapUMteDT9AS_Ht9fDuGY",
+          "mode": "list",
+          "cachedResultName": "n8n_price101haircut",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HftUYDNuA3ivxlc-yhspNtVapUMteDT9AS_Ht9fDuGY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 774281383,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HftUYDNuA3ivxlc-yhspNtVapUMteDT9AS_Ht9fDuGY/edit#gid=774281383"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        208
+      ],
+      "id": "17bff1c4-4a55-405b-9d66-a959ccadd9d1",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UGGlnYysLUCGp1c",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        208
+      ],
+      "id": "4e767d64-83b6-4b9a-b0b9-65793a37caa8",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "5z9nByXQibPtTGVH",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d1d82207-c3a1-4dec-bd24-091d25ff4da1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "052eef2595aae1e676007986d39442b8794ef3c32cc8a7c2025a8e4a9f32669f"
+  },
+  "id": "AR4e5QyTnGiFP0FG",
+  "tags": []
+}
